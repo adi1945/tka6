@@ -8,40 +8,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <link href="gaya.css" rel="stylesheet">
 <style>
-body{display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
-main{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;width:100%;max-width:1040px}
-h1{font-size:clamp(2rem,5.2vw,3.8rem);line-height:1.05}
-h1 span{display:inline-block;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.09s)}
-h1 .r{color:var(--red)}h1 .p{color:#6b2fb3}h1 .b{color:#14539a}
-.ajak{margin:10px 0 18px;font-size:1.1rem;font-weight:800}
-nav{display:grid;gap:14px}
-.paket{display:flex;align-items:center;gap:16px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px 18px;box-shadow:0 6px 0 var(--ink);text-decoration:none;color:var(--ink);font-weight:800;font-size:1.5rem;transition:transform .12s}
+body{display:flex;justify-content:center;height:100vh;height:100dvh;min-height:0;overflow:auto}
+main{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;max-width:calc(100dvh * 210 / 297);min-width:min(100%,320px);height:100%;min-height:480px;padding:10px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cover{flex:0 1 auto;min-height:0;width:100%;object-fit:contain;filter:drop-shadow(0 8px 14px #14245c33)}
+.ajak{text-align:center;font-weight:800;font-size:1rem}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:6px}
+.paket{display:flex;flex-direction:column;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px;box-shadow:0 5px 0 var(--ink);text-decoration:none;color:var(--ink);font-weight:800;font-size:1.05rem;text-align:center;transition:transform .12s}
 .paket:hover{transform:translateY(-3px)}
-.paket img{width:64px;height:64px;object-fit:contain}
-.paket small{display:block;font:500 .95rem Nunito,sans-serif}
-.paket b{margin-left:auto}
-.cover{justify-self:center;width:min(340px,100%,56vh);border:8px solid #fff;border-radius:24px;box-shadow:0 20px 40px #14245c33;transform:rotate(3deg);animation:bob 5s ease-in-out infinite}
-@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.6)}}
-@keyframes bob{50%{transform:rotate(1deg) translateY(-10px)}}
-@media(max-width:780px){
- main{grid-template-columns:1fr;gap:0;text-align:center}
- .paket{text-align:left}
- .cover{display:none}
-}
+.paket img{width:52px;height:52px;object-fit:contain}
+.paket small{font:500 .75rem Nunito,sans-serif}
 </style>
 </head>
 <body>
 <main>
-  <div>
-    <h1><span class="b" style="--i:0">Ayo</span> <span class="r" style="--i:1">taklukkan</span> <span class="p" style="--i:2">TKA</span> <span class="b" style="--i:3">Matematika!</span></h1>
-    <p class="ajak">Pilih paketmu, lalu kerjakan 30 soal ⭐</p>
-    <nav>
-      <a class="paket" href="kerja.html?paket=A" style="background:#eafaea"><img src="img/1.jpg" alt=""><span>Paket A<small>30 soal bergambar</small></span><b aria-hidden="true">➜</b></a>
-      <a class="paket" href="kerja.html?paket=B" style="background:#fff4c2"><img src="img/12.jpg" alt=""><span>Paket B<small>30 soal bergambar</small></span><b aria-hidden="true">➜</b></a>
-      <a class="paket" href="kerja.html?paket=C" style="background:#fdeef5"><img src="img/27.jpg" alt=""><span>Paket C<small>30 soal bergambar</small></span><b aria-hidden="true">➜</b></a>
-    </nav>
-  </div>
+  <h1>Latihan TKA Matematika SD Kelas 6</h1>
   <img class="cover" src="img/sampul.jpg" width="867" height="1300" alt="Sampul Paket Sukses TKA Matematika SD Kelas 6">
+  <p class="ajak">Pilih paketmu ⭐</p>
+  <nav>
+    <a class="paket" href="kerja.html?paket=A" style="background:#eafaea"><img src="img/1.jpg" alt="">Paket A<small>30 soal</small></a>
+    <a class="paket" href="kerja.html?paket=B" style="background:#fff4c2"><img src="img/12.jpg" alt="">Paket B<small>30 soal</small></a>
+    <a class="paket" href="kerja.html?paket=C" style="background:#fdeef5"><img src="img/27.jpg" alt="">Paket C<small>30 soal</small></a>
+  </nav>
 </main>
 </body>
 </html>
