@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerjakan Soal TKA Matematika</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="gaya.css" rel="stylesheet">
+<style>
+main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+h1{font-size:1.5rem}
+.nomor{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-bottom:14px}
+.no{font-weight:800;font-size:1rem;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:2px 0;cursor:pointer}
+.no.isi{background:#cbe7fa}.no.ok{background:#bdf0c2}.no.salah{background:#ffd0d3}
+.no.kini{box-shadow:0 0 0 3px #6b2fb3}
+.kartu{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:20px;box-shadow:0 8px 0 var(--ink)}
+.jenis{font-size:1.1rem;color:#6b2fb3;margin-bottom:8px}
+#gambar{max-width:260px;margin:0 auto 12px}
+#gambar img{margin:auto;max-height:210px;width:auto}
+#gambar svg text{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+#soal{font-size:1.15rem;font-weight:800;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;margin-bottom:14px}
+td{border:1px solid #8cbfe0;padding:4px 8px}tr:first-child td{background:#d9eefb;font-weight:800}
+.opsi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font-weight:600;font-size:1.05rem;color:var(--ink);background:#eef8ff;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;margin-bottom:10px;cursor:pointer}
+.opsi.dipilih{background:var(--yellow)}
+.opsi.ok{background:#bdf0c2}.opsi.salah{background:#ffd0d3}
+.opsi:disabled{cursor:default;color:var(--ink)}
+.baris{border:2px solid #a9d8f3;border-radius:14px;padding:10px;margin-bottom:10px}
+.baris .opsi{display:inline-flex;width:auto;margin:6px 8px 0 0}
+#bahas{background:#fff4c7;border:2px dashed #f0b429;border-radius:14px;padding:10px 14px;margin-top:8px}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+#hasil{text-align:center;font-size:1.3rem;font-weight:800;margin-bottom:12px}
+@media(max-width:520px){.nomor{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <header><a class="btn putih" href="index.html">← Paket</a><h1 id="judul"></h1></header>
+  <p id="hasil" aria-live="polite" hidden></p>
+  <div class="nomor" id="nomor"></div>
+  <div class="kartu">
+    <h2 class="jenis" id="jenis"></h2>
+    <div id="gambar"></div>
+    <p id="soal"></p>
+    <table id="tabel"></table>
+    <div id="jawab"></div>
+    <p id="bahas" hidden></p>
+    <footer>
+      <button class="btn putih" id="mundur">← Sebelumnya</button>
+      <button class="btn" id="selesai"></button>
+      <button class="btn putih" id="maju">Berikutnya →</button>
+    </footer>
+  </div>
+</main>
+<script src="soal.js"></script>
+<script>
+const paket=new URLSearchParams(location.search).get("paket");
+if(!Object.hasOwn(SOAL,paket))location.replace("index.html");
+const Q=SOAL[paket],KUNCI="tka6-"+paket,$=id=>document.getElementById(id);
+const JENIS={PG:"Pilihan Ganda: pilih satu",PGK:"Pilih semua jawaban yang benar",KAT:"Tentukan Benar atau Salah"};
+let s={i:0,jawab:{},selesai:false};
+try{s={...s,...JSON.parse(localStorage.getItem(KUNCI))}}catch{}
+const simpan=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(s))}catch{}};
+
+const lengkap=i=>{const q=Q[i],a=s.jawab[i];
+  if(q.jenis==="PG")return a!=null;
+  if(q.jenis==="PGK")return !!a&&a.length>0;
+  return !!a&&q.opsi.every((_,k)=>a[k]!=null)};
+const benar=i=>{const q=Q[i],a=s.jawab[i];
+  if(!lengkap(i))return false;
+  if(q.jenis==="PG")return a===q.kunci;
+  if(q.jenis==="PGK")return q.kunci.every((v,k)=>v===a.includes(k));
+  return q.kunci.every((v,k)=>v===a[k])};
+
+function el(tag,cls,teks){const e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e}
+function tombol(teks,dipilih,tanda,klik){
+  const b=el("button","opsi"+(dipilih?" dipilih":"")+(tanda?" "+tanda:""),teks);
+  b.setAttribute("aria-pressed",dipilih);b.disabled=s.selesai;b.onclick=klik;return b}
+function isi(v){s.jawab[s.i]=v;simpan();tampil()}
+
+function tampil(){
+  const q=Q[s.i],a=s.jawab[s.i],akhir=s.selesai;
+  $("judul").textContent=`Paket ${paket} · Soal ${s.i+1}/${Q.length}`;
+  $("jenis").textContent=JENIS[q.jenis];
+  $("gambar").innerHTML=q.gambar;
+  $("soal").textContent=q.soal;
+  $("tabel").replaceChildren(...(q.tabel||[]).map(r=>{const tr=el("tr");tr.append(...r.map(c=>el("td",null,c)));return tr}));
+  $("tabel").hidden=!q.tabel;
+  $("jawab").replaceChildren(...q.opsi.map((t,k)=>{
+    if(q.jenis==="PG")
+      return tombol("ABCD"[k]+". "+t,a===k,akhir&&(k===q.kunci?"ok":a===k?"salah":""),()=>isi(k));
+    if(q.jenis==="PGK"){
+      const p=!!a&&a.includes(k);
+      return tombol((p?"☑ ":"☐ ")+t,p,akhir&&(q.kunci[k]?"ok":p?"salah":""),()=>isi(p?a.filter(x=>x!==k):[...(a||[]),k]))}
+    const d=el("div","baris");d.append(el("p",null,`${k+1}. ${t}`),...[true,false].map(v=>{
+      const p=!!a&&a[k]===v;
+      return tombol(v?"Benar":"Salah",p,akhir&&(q.kunci[k]===v?"ok":p?"salah":""),()=>isi({...a,[k]:v}))}));
+    return d}));
+  $("bahas").hidden=!akhir;
+  $("bahas").textContent=akhir?(benar(s.i)?"Hebat! ":"Belum tepat. ")+q.bahas:"";
+  $("nomor").replaceChildren(...Q.map((_,i)=>{
+    const b=el("button","no"+(akhir?(benar(i)?" ok":" salah"):lengkap(i)?" isi":"")+(i===s.i?" kini":""),i+1);
+    b.onclick=()=>pindah(i);return b}));
+  const n=Q.filter((_,i)=>benar(i)).length;
+  $("hasil").hidden=!akhir;
+  $("hasil").textContent=akhir?`Skormu ${n} dari ${Q.length} 🏆 Periksa pembahasan tiap nomor.`:"";
+  $("mundur").disabled=s.i===0;$("maju").disabled=s.i===Q.length-1;
+  $("selesai").textContent=akhir?"Ulangi ↺":"Selesai ✓";
+}
+function pindah(i){s.i=i;simpan();tampil()}
+$("mundur").onclick=()=>pindah(s.i-1);
+$("maju").onclick=()=>pindah(s.i+1);
+$("selesai").onclick=()=>{
+  if(s.selesai){if(!confirm("Hapus jawaban dan mulai lagi?"))return;s={i:0,jawab:{},selesai:false}}
+  else{const kosong=Q.filter((_,i)=>!lengkap(i)).length;
+    if(!confirm(kosong?`Masih ada ${kosong} soal belum lengkap. Tetap selesai?`:"Sudah yakin selesai?"))return;
+    s.selesai=true;s.i=0}
+  simpan();tampil();scrollTo(0,0)};
+tampil();
+</script>
+</body>
+</html>

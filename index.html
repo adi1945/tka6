@@ -4,161 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paket Sukses TKA Matematika SD Kelas 6</title>
-<meta name="description" content="90 soal latihan penalaran TKA Matematika SD kelas 6, lengkap dengan gambar. Gratis diunduh.">
+<meta name="description" content="Pilih paket dan kerjakan 30 soal latihan penalaran TKA Matematika SD kelas 6.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="gaya.css" rel="stylesheet">
 <style>
-:root{--ink:#14245c;--red:#c81e2c;--yellow:#ffd84d;--sky:#bfe8ff;--cream:#fffaf0}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:hidden}
-h1,h2,h3,.btn,.num{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1080px;margin:auto;padding:0 20px}
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:linear-gradient(var(--sky),#e6f6ff 70%,var(--cream));padding:40px 0 90px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;position:relative;z-index:2;width:100%}
-h1{font-size:clamp(2.4rem,6.4vw,4.7rem);line-height:1.02;font-weight:800}
+body{display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+main{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;width:100%;max-width:1040px}
+h1{font-size:clamp(2rem,5.2vw,3.8rem);line-height:1.05}
 h1 span{display:inline-block;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.09s)}
 h1 .r{color:var(--red)}h1 .p{color:#6b2fb3}h1 .b{color:#14539a}
-.lead{font-size:1.2rem;margin:18px 0 28px;max-width:30em;font-weight:500}
-.btn{display:inline-block;font-weight:800;font-size:1.3rem;background:var(--yellow);color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:12px 32px;box-shadow:0 7px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
-.btn:hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--ink)}
-.btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}
-.link{display:inline-block;margin-left:22px;color:var(--ink);font-weight:800}
-.cover{justify-self:center;width:min(380px,100%,52vh);border:10px solid #fff;border-radius:28px;box-shadow:0 24px 50px #14245c33;transform:rotate(3deg);animation:bob 5s ease-in-out infinite}
-.float{position:absolute;z-index:1;font:800 2.6rem "Baloo 2",sans-serif;opacity:.55;animation:drift 7s ease-in-out infinite;user-select:none}
-.hill{position:absolute;bottom:-2px;left:0;width:100%;height:90px;fill:var(--cream);z-index:1}
-section{padding:70px 0}
-h2{font-size:clamp(1.8rem,4vw,2.7rem);text-align:center;margin-bottom:8px;line-height:1.15}
-.sub{text-align:center;margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px;text-align:center}
-.card img{height:150px;margin:0 auto 12px;object-fit:contain}
-.card h3{font-size:1.4rem}
-.quiz{background:#fff4c2}
-.box{max-width:640px;margin:auto;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:28px;box-shadow:0 10px 0 var(--ink)}
-.box img{height:160px;margin:0 auto 14px;object-fit:contain}
-#q{font-size:1.2rem;font-weight:800;margin-bottom:16px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opts button{font:800 1.15rem "Baloo 2",sans-serif;color:var(--ink);background:#eef8ff;border:3px solid var(--ink);border-radius:16px;padding:12px;cursor:pointer}
-.opts button.ok{background:#bdf0c2}.opts button.no{background:#ffd0d3}
-.opts button:disabled{cursor:default;color:var(--ink)}
-#fb{min-height:3.2em;margin:16px 0 8px;font-weight:800;text-align:center}
-#next{display:block;margin:auto}
-[hidden]{display:none!important}
-.end{text-align:center;background:linear-gradient(var(--cream),var(--sky))}
-footer{text-align:center;padding:24px;font-size:.95rem;background:var(--sky)}
-:focus-visible{outline:4px solid #6b2fb3;outline-offset:3px}
-.star{position:fixed;pointer-events:none;font-size:1.8rem;z-index:9;animation:burst .9s ease-out forwards}
-@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.6)}}
-@keyframes bob{50%{transform:rotate(1deg) translateY(-14px)}}
-@keyframes drift{50%{transform:translateY(-26px) rotate(14deg)}}
-@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}
+.ajak{margin:10px 0 18px;font-size:1.1rem;font-weight:800}
+nav{display:grid;gap:14px}
+.paket{display:flex;align-items:center;gap:16px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px 18px;box-shadow:0 6px 0 var(--ink);text-decoration:none;color:var(--ink);font-weight:800;font-size:1.5rem;transition:transform .12s}
+.paket:hover{transform:translateY(-3px)}
+.paket img{width:64px;height:64px;object-fit:contain}
+.paket small{display:block;font:500 .95rem Nunito,sans-serif}
+.paket b{margin-left:auto}
+.cover{justify-self:center;width:min(340px,100%,56vh);border:8px solid #fff;border-radius:24px;box-shadow:0 20px 40px #14245c33;transform:rotate(3deg);animation:bob 5s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.6)}}
+@keyframes bob{50%{transform:rotate(1deg) translateY(-10px)}}
 @media(max-width:780px){
- .hero .wrap{grid-template-columns:1fr;text-align:center}
- .lead{margin-inline:auto}
- .link{display:block;margin:20px 0 0}
- .cover{width:min(250px,70%)}
- .grid{grid-template-columns:1fr}
- .float{font-size:1.8rem}
+ main{grid-template-columns:1fr;gap:0;text-align:center}
+ .paket{text-align:left}
+ .cover{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <span class="float" aria-hidden="true" style="top:8%;left:5%;color:#c81e2c">+</span>
-  <span class="float" aria-hidden="true" style="top:14%;right:8%;color:#6b2fb3;animation-delay:-2s">π</span>
-  <span class="float" aria-hidden="true" style="top:70%;left:3%;color:#14539a;animation-delay:-4s">÷</span>
-  <span class="float" aria-hidden="true" style="top:78%;right:5%;color:#e07b00;animation-delay:-1s">△</span>
-  <span class="float" aria-hidden="true" style="top:5%;left:48%;color:#1c8a4a;animation-delay:-3s">×</span>
-  <div class="wrap">
-    <div>
-      <h1><span class="b" style="--i:0">Ayo</span> <span class="r" style="--i:1">taklukkan</span> <span class="p" style="--i:2">TKA</span> <span class="b" style="--i:3">Matematika!</span></h1>
-      <p class="lead">90 soal latihan penalaran untuk kelas 6 SD, penuh gambar seru. Aku rajin berlatih, aku pasti bisa!</p>
-      <a class="btn" href="#coba">Coba soalnya ⭐</a>
-      <a class="link" href="soal-tka-sd6.pdf" download>Unduh PDF gratis</a>
-    </div>
-    <img class="cover" src="img/sampul.jpg" width="867" height="1300" alt="Sampul Paket Sukses TKA Matematika SD Kelas 6: guru mendampingi tiga murid belajar">
-  </div>
-  <svg class="hill" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q360 0 720 45T1440 30V90H0Z"/></svg>
-</header>
-
 <main>
-<section>
-  <div class="wrap">
-    <h2>Tiga paket, tiga petualangan</h2>
-    <p class="sub">Setiap paket berisi 30 soal: pilihan ganda, pilihan ganda kompleks, dan benar-salah.</p>
-    <div class="grid">
-      <div class="card"><img src="img/1.jpg" alt="Bibit tanaman dalam keranjang"><h3>Paket A</h3><p>Mulai di sini: bilangan, bangun, dan data.</p></div>
-      <div class="card"><img src="img/12.jpg" alt="Ilustrasi soal latihan"><h3>Paket B</h3><p>Variasi angka dan cerita, supaya latihannya tidak bisa dihafal.</p></div>
-      <div class="card"><img src="img/27.jpg" alt="Ilustrasi soal latihan"><h3>Paket C</h3><p>Satu putaran lagi untuk memantapkan cara bernalar.</p></div>
-    </div>
+  <div>
+    <h1><span class="b" style="--i:0">Ayo</span> <span class="r" style="--i:1">taklukkan</span> <span class="p" style="--i:2">TKA</span> <span class="b" style="--i:3">Matematika!</span></h1>
+    <p class="ajak">Pilih paketmu, lalu kerjakan 30 soal ⭐</p>
+    <nav>
+      <a class="paket" href="kerja.html?paket=A" style="background:#eafaea"><img src="img/1.jpg" alt=""><span>Paket A<small>30 soal bergambar</small></span><b aria-hidden="true">➜</b></a>
+      <a class="paket" href="kerja.html?paket=B" style="background:#fff4c2"><img src="img/12.jpg" alt=""><span>Paket B<small>30 soal bergambar</small></span><b aria-hidden="true">➜</b></a>
+      <a class="paket" href="kerja.html?paket=C" style="background:#fdeef5"><img src="img/27.jpg" alt=""><span>Paket C<small>30 soal bergambar</small></span><b aria-hidden="true">➜</b></a>
+    </nav>
   </div>
-</section>
-
-<section class="quiz" id="coba">
-  <div class="wrap">
-    <h2>Pemanasan dulu, yuk!</h2>
-    <p class="sub">Tiga soal contoh. Pilih satu jawaban.</p>
-    <div class="box">
-      <img id="pic" src="img/2.jpg" alt="">
-      <p id="q"></p>
-      <div class="opts" id="opts"></div>
-      <p id="fb" aria-live="polite"></p>
-      <button class="btn" id="next" hidden>Lanjut ➜</button>
-    </div>
-  </div>
-</section>
-
-<section class="end">
-  <div class="wrap">
-    <h2>Siap latihan 90 soal?</h2>
-    <p class="sub">Unduh, cetak, lalu kerjakan 30 soal dalam 75 menit.</p>
-    <a class="btn" href="soal-tka-sd6.pdf" download>Unduh PDF gratis 📘</a>
-  </div>
-</section>
+  <img class="cover" src="img/sampul.jpg" width="867" height="1300" alt="Sampul Paket Sukses TKA Matematika SD Kelas 6">
 </main>
-
-<footer>Latihan mandiri, bukan soal resmi TKA.</footer>
-
-<script>
-const Q=[
- ["img/2.jpg","Pagar punya 48 bilah. 1/4 bagian dicat biru, lalu 1/3 dari sisanya dicat kuning. Berapa bilah yang belum dicat biru atau kuning?",["24","20","28","12"],"24","Biru 12, sisa 36. Kuning 12, sisa 24."],
- ["img/8.jpg","Harga 1 buku dan 1 pena Rp12.000. Harga buku 2 kali harga pena. Berapa harga 1 buku dan 3 pena?",["Rp20.000","Rp16.000","Rp24.000","Rp28.000"],"Rp20.000","Pena Rp4.000, buku Rp8.000. Jadi 8.000 + 3 × 4.000 = 20.000."],
- ["img/30.jpg","Rata-rata harga 4 buku Rp8.000. Setelah ditambah 1 buku, rata-ratanya Rp8.400. Berapa harga buku ke-5?",["Rp10.000","Rp8.400","Rp9.000","Rp12.000"],"Rp10.000","Total 5 buku 42.000. Total 4 buku 32.000. Selisihnya 10.000."]
-];
-const $=id=>document.getElementById(id);
-let n=0,skor=0;
-function tampil(){
-  const[pic,q,o]=Q[n];
-  $("pic").src=pic;$("pic").hidden=false;$("q").textContent=(n+1)+". "+q;$("fb").textContent="";$("next").hidden=true;
-  $("opts").replaceChildren(...o.map(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>jawab(b);return b}));
-}
-function jawab(b){
-  const[,,,benar,alasan]=Q[n],ok=b.textContent===benar;
-  [...$("opts").children].forEach(x=>{x.disabled=true;if(x.textContent===benar)x.className="ok"});
-  if(ok){skor++;bintang(b)}else b.className="no";
-  $("fb").textContent=(ok?"Hebat! ":"Belum tepat, coba pahami: ")+alasan;
-  $("next").hidden=false;$("next").textContent=n<Q.length-1?"Lanjut ➜":"Lihat hasil ➜";
-}
-function bintang(el){
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const r=el.getBoundingClientRect();
-  for(let i=0;i<10;i++){
-    const s=document.createElement("span");s.className="star";s.textContent="⭐";
-    s.style.cssText=`left:${r.x+r.width/2}px;top:${r.y}px;--x:${Math.cos(i*.63)*130}px;--y:${Math.sin(i*.63)*130}px`;
-    document.body.append(s);setTimeout(()=>s.remove(),900);
-  }
-}
-$("next").onclick=()=>{
-  if(n===Q.length){n=0;skor=0;return tampil()}
-  if(++n<Q.length)return tampil();
-  $("pic").hidden=true;$("opts").replaceChildren();$("fb").textContent="";
-  $("q").textContent=`Skormu ${skor} dari ${Q.length}. `+(skor===Q.length?"Luar biasa! 🏆":"Terus berlatih, kamu pasti bisa! 💪");
-  $("next").textContent="Ulangi ↺";
-};
-tampil();
-</script>
 </body>
 </html>
