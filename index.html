@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paket Sukses TKA Matematika SD Kelas 6</title>
-<meta name="description" content="Pilih paket dan kerjakan 30 soal latihan penalaran TKA Matematika SD kelas 6.">
+<title>Paket Sukses TKA SD Kelas 6</title>
+<meta name="description" content="Latihan TKA SD kelas 6: Matematika dan Bahasa Indonesia, masing-masing 3 paket berisi 30 soal.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <link href="gaya.css" rel="stylesheet">
 <style>
@@ -13,6 +13,9 @@ main{display:flex;flex-direction:column;justify-content:center;gap:12px;width:10
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cover{flex:0 1 auto;min-height:0;width:100%;object-fit:contain;filter:drop-shadow(0 8px 14px #14245c33)}
 .ajak{text-align:center;font-weight:800;font-size:1rem}
+.mapel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mapel button{font:800 1.05rem "Baloo 2",Nunito,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px;cursor:pointer}
+.mapel button[aria-pressed=true]{background:var(--yellow);box-shadow:0 4px 0 var(--ink)}
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:6px}
 .paket{display:flex;flex-direction:column;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px;box-shadow:0 5px 0 var(--ink);text-decoration:none;color:var(--ink);font-weight:800;font-size:1.05rem;text-align:center;transition:transform .12s}
 .paket:hover{transform:translateY(-3px)}
@@ -22,14 +25,34 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:6px
 </head>
 <body>
 <main>
-  <h1>Latihan TKA Matematika SD Kelas 6</h1>
-  <img class="cover" src="img/sampul.jpg" width="867" height="1300" alt="Sampul Paket Sukses TKA Matematika SD Kelas 6">
+  <h1>Latihan TKA SD Kelas 6: Matematika dan Bahasa Indonesia</h1>
+  <img class="cover" id="sampul" src="img/sampul.jpg" width="867" height="1300" alt="Sampul Paket Sukses TKA Matematika SD Kelas 6">
+  <div class="mapel">
+    <button type="button" data-m="mtk">Matematika</button>
+    <button type="button" data-m="bindo">B. Indonesia</button>
+  </div>
   <p class="ajak">Pilih paketmu ⭐</p>
-  <nav>
+  <nav id="mtk">
     <a class="paket" href="kerja.html?paket=A" style="background:#eafaea"><img src="img/1.jpg" alt="">Paket A<small>30 soal</small></a>
     <a class="paket" href="kerja.html?paket=B" style="background:#fff4c2"><img src="img/12.jpg" alt="">Paket B<small>30 soal</small></a>
     <a class="paket" href="kerja.html?paket=C" style="background:#fdeef5"><img src="img/27.jpg" alt="">Paket C<small>30 soal</small></a>
   </nav>
+  <nav id="bindo">
+    <a class="paket" href="kerja.html?paket=IA" style="background:#eafaea"><img src="img/c01.jpg" alt="">Paket A<small>30 soal</small></a>
+    <a class="paket" href="kerja.html?paket=IB" style="background:#fff4c2"><img src="img/c08.jpg" alt="">Paket B<small>30 soal</small></a>
+    <a class="paket" href="kerja.html?paket=IC" style="background:#fdeef5"><img src="img/c17.jpg" alt="">Paket C<small>30 soal</small></a>
+  </nav>
 </main>
+<script>
+function pilih(m){
+  const bi=m==="bindo",g=document.getElementById("sampul");
+  g.src=bi?"img/sampul_bindo.jpg":"img/sampul.jpg";
+  g.alt="Sampul Paket Sukses TKA "+(bi?"Bahasa Indonesia":"Matematika")+" SD Kelas 6";
+  document.getElementById("mtk").hidden=bi;document.getElementById("bindo").hidden=!bi;
+  document.querySelectorAll(".mapel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+}
+document.querySelectorAll(".mapel button").forEach(b=>b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.m);pilih(b.dataset.m)});
+pilih(location.hash==="#bindo"?"bindo":"mtk");
+</script>
 </body>
 </html>

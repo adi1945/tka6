@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerjakan Soal TKA Matematika</title>
+<title>Kerjakan Soal TKA</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <link href="gaya.css" rel="stylesheet">
 <style>
@@ -15,6 +15,14 @@ h1{font-size:1.5rem}
 .no.isi{background:#cbe7fa}.no.ok{background:#bdf0c2}.no.salah{background:#ffd0d3}
 .no.kini{box-shadow:0 0 0 3px #6b2fb3}
 .kartu{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:20px;box-shadow:0 8px 0 var(--ink)}
+#bacaan{background:#f3f9ff;border:2px solid #a9d8f3;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+#bacaan small{display:block;font-weight:800;color:#6b2fb3}
+#bacaan h3{font-family:"Baloo 2",Nunito,sans-serif;font-size:1.2rem;margin-bottom:6px}
+#bacaan{display:flow-root}
+#gbc{float:right;width:40%;max-width:240px;height:auto;border-radius:14px;margin:0 0 8px 12px}
+#teks{white-space:pre-line;font-weight:500}
+header .btn{white-space:nowrap;padding:6px 16px}
+@media(max-width:520px){header h1{font-size:1.15rem;text-align:right}}
 .jenis{font-size:1.1rem;color:#6b2fb3;margin-bottom:8px}
 #gambar{max-width:260px;margin:0 auto 12px}
 #gambar img{margin:auto;max-height:210px;width:auto}
@@ -31,7 +39,7 @@ td{border:1px solid #8cbfe0;padding:4px 8px}tr:first-child td{background:#d9eefb
 #bahas{background:#fff4c7;border:2px dashed #f0b429;border-radius:14px;padding:10px 14px;margin-top:8px}
 footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
 #hasil{text-align:center;font-size:1.3rem;font-weight:800;margin-bottom:12px}
-@media(max-width:520px){.nomor{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:520px){.nomor{grid-template-columns:repeat(6,1fr)}td{padding:3px 4px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -40,6 +48,7 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin
   <p id="hasil" aria-live="polite" hidden></p>
   <div class="nomor" id="nomor"></div>
   <div class="kartu">
+    <section id="bacaan" hidden><small id="jteks"></small><h3 id="jdl"></h3><img id="gbc" width="400" height="400" alt=""><p id="teks"></p></section>
     <h2 class="jenis" id="jenis"></h2>
     <div id="gambar"></div>
     <p id="soal"></p>
@@ -54,9 +63,12 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin
   </div>
 </main>
 <script src="soal.js"></script>
+<script src="soal_bindo.js"></script>
 <script>
 const paket=new URLSearchParams(location.search).get("paket");
 if(!Object.hasOwn(SOAL,paket))location.replace("index.html");
+const bindo=paket.startsWith("I"),MAPEL=bindo?"Bahasa Indonesia":"Matematika";
+if(bindo)document.querySelector('header a').href="index.html#bindo";
 const Q=SOAL[paket],KUNCI="tka6-"+paket,$=id=>document.getElementById(id);
 const JENIS={PG:"Pilihan Ganda: pilih satu",PGK:"Pilih semua jawaban yang benar",KAT:"Tentukan Benar atau Salah"};
 let s={i:0,jawab:{},selesai:false};
@@ -81,8 +93,11 @@ function isi(v){s.jawab[s.i]=v;simpan();tampil()}
 
 function tampil(){
   const q=Q[s.i],a=s.jawab[s.i],akhir=s.selesai;
-  $("judul").textContent=`Paket ${paket} · Soal ${s.i+1}/${Q.length}`;
-  $("jenis").textContent=JENIS[q.jenis];
+  $("judul").textContent=`${bindo?"B. Indonesia · ":""}Paket ${paket.slice(-1)} · Soal ${s.i+1}/${Q.length}`;
+  const t=q.bacaan,label=q.label||["Benar","Salah"];
+  $("bacaan").hidden=!t;
+  if(t){$("jteks").textContent=t.jenis;$("jdl").textContent=t.judul;$("teks").textContent=t.teks;$("gbc").src=t.gambar;$("gbc").alt="Ilustrasi "+t.judul}
+  $("jenis").textContent=q.jenis==="KAT"?`Tentukan ${label.join(" atau ")}`:JENIS[q.jenis];
   $("gambar").innerHTML=q.gambar;
   $("soal").textContent=q.soal;
   $("tabel").replaceChildren(...(q.tabel||[]).map(r=>{const tr=el("tr");tr.append(...r.map(c=>el("td",null,c)));return tr}));
@@ -95,7 +110,7 @@ function tampil(){
       return tombol((p?"☑ ":"☐ ")+t,p,akhir&&(q.kunci[k]?"ok":p?"salah":""),()=>isi(p?a.filter(x=>x!==k):[...(a||[]),k]))}
     const d=el("div","baris");d.append(el("p",null,`${k+1}. ${t}`),...[true,false].map(v=>{
       const p=!!a&&a[k]===v;
-      return tombol(v?"Benar":"Salah",p,akhir&&(q.kunci[k]===v?"ok":p?"salah":""),()=>isi({...a,[k]:v}))}));
+      return tombol(label[v?0:1],p,akhir&&(q.kunci[k]===v?"ok":p?"salah":""),()=>isi({...a,[k]:v}))}));
     return d}));
   $("bahas").hidden=!akhir;
   $("bahas").textContent=akhir?(benar(s.i)?"Hebat! ":"Belum tepat. ")+q.bahas:"";
@@ -117,6 +132,7 @@ $("selesai").onclick=()=>{
     if(!confirm(kosong?`Masih ada ${kosong} soal belum lengkap. Tetap selesai?`:"Sudah yakin selesai?"))return;
     s.selesai=true;s.i=0}
   simpan();tampil();scrollTo(0,0)};
+document.title=`${MAPEL} · Paket ${paket.slice(-1)}`;
 tampil();
 </script>
 </body>
